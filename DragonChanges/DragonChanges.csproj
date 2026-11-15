@@ -30,6 +30,7 @@
 		<Reference Include="$(WrathInstallDir)\Mods\WrathScalingItemDCs\WrathScalingItemDCs.dll" />
 		<Reference Include="$(WrathInstallDir)\Mods\DragonLibrary\DragonLibrary.dll" Publicize="true"/>
 		<Reference Include="$(WrathInstallDir)\Mods\DragonLibrary\BlueprintCore.dll" Publicize="true"/>
+		<Reference Include="$(WrathInstallDir)\Mods\EbonsContentMod\EbonsContentMod.dll" Publicize="true" Aliases="Ebon"/>
 	</ItemGroup>
 	<ItemGroup>
 		<None Remove="Icons\Abilities\*.png" />

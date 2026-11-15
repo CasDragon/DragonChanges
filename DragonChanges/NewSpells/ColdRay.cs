@@ -134,5 +134,7 @@ public class ColdRay
                 .SetIcon(MicroAssetUtil.GetAssemblyResourceSprite(spritepath))
                 .Configure();
             RandomHelpers.AddToThassilonian(x, 6);
+            if (!ModCompat.IsModEnabled("EbonsContentMod"))
+                EbonHelpers.FixRays(x);
         }
 }

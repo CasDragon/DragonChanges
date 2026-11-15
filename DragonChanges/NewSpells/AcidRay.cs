@@ -65,9 +65,9 @@ public class AcidRay
             Metamagic metas = hellfire.AvailableMetamagic;
             if (ModCompat.tttbase)
             {
-                metas = metas | (Metamagic) (MetamagicExtention.CustomMetamagic.Burning | MetamagicExtention.CustomMetamagic.ElementalAcid |
-                    MetamagicExtention.CustomMetamagic.ElementalCold | MetamagicExtention.CustomMetamagic.ElementalElectricity |
-                    MetamagicExtention.CustomMetamagic.ElementalFire | MetamagicExtention.CustomMetamagic.Flaring);
+                metas |= (Metamagic) (MetamagicExtention.CustomMetamagic.Burning | MetamagicExtention.CustomMetamagic.ElementalAcid |
+                                      MetamagicExtention.CustomMetamagic.ElementalCold | MetamagicExtention.CustomMetamagic.ElementalElectricity |
+                                      MetamagicExtention.CustomMetamagic.ElementalFire | MetamagicExtention.CustomMetamagic.Flaring);
             }
             string spritepath = "Abilities.HellAcidRay.png";
             if (SettingsAction.GetSetting<bool>("darthicons"))
@@ -136,5 +136,7 @@ public class AcidRay
                 .SetIcon(MicroAssetUtil.GetAssemblyResourceSprite(spritepath))
                 .Configure();
             RandomHelpers.AddToThassilonian(x, 6);
+            if (!ModCompat.IsModEnabled("EbonsContentMod"))
+                EbonHelpers.FixRays(x);
         }
 }

@@ -124,6 +124,8 @@ namespace DragonChanges.NewSpells
                 .SetIcon(MicroAssetUtil.GetAssemblyResourceSprite(spritepath))
                 .Configure();
             RandomHelpers.AddToThassilonian(x, 6);
+            if (!ModCompat.IsModEnabled("EbonsContentMod"))
+                EbonHelpers.FixRays(x);
         }
     }
 }
