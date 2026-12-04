@@ -3,6 +3,7 @@ using BlueprintCore.Blueprints.CustomConfigurators.Classes;
 using BlueprintCore.Blueprints.CustomConfigurators.UnitLogic.Buffs;
 using BlueprintCore.Blueprints.References;
 using DragonChanges.Utils;
+using DragonLibrary.ModRefs;
 using DragonLibrary.Utils;
 using Kingmaker.Blueprints.Classes;
 using Kingmaker.UnitLogic.Abilities;
@@ -42,18 +43,36 @@ namespace DragonChanges.NewStuff.AutoMetamagics
         }
         public static void ConfigureEnabled()
         {
-            BlueprintFeature x = FeatureConfigurator.New(feature, featureguid)
-                .SetDisplayName(featurename)
-                .SetDescription(featuredescription)
-                .AddRecommendationRequiresSpellbook()
-                .AddRecommendationHasFeature(FeatureRefs.PiercingSpell.ToString())
-                .AddPrerequisiteFeature(FeatureRefs.PiercingSpell.ToString())
-                .AddToGroups(FeatureGroup.MythicAbility)
-                .AddFacts([ConfigureAbility()])
-                .Configure();
-            FeatureConfigurator.For(FeatureRefs.PiercingSpell)
-                .AddToIsPrerequisiteFor(x)
-                .Configure();
+            if (ModCompat.tttbase)
+            {
+                BlueprintFeature x = FeatureConfigurator.New(feature, featureguid)
+                    .SetDisplayName(featurename)
+                    .SetDescription(featuredescription)
+                    .AddRecommendationRequiresSpellbook()
+                    .AddRecommendationHasFeature(TTTBaseRefs.PiercingSpellFeat)
+                    .AddPrerequisiteFeature(TTTBaseRefs.PiercingSpellFeat)
+                    .AddToGroups(FeatureGroup.MythicAbility)
+                    .AddFacts([ConfigureAbility()])
+                    .Configure();
+                FeatureConfigurator.For(TTTBaseRefs.PiercingSpellFeat)
+                    .AddToIsPrerequisiteFor(x)
+                    .Configure();
+            }
+            else
+            {
+                BlueprintFeature x = FeatureConfigurator.New(feature, featureguid)
+                    .SetDisplayName(featurename)
+                    .SetDescription(featuredescription)
+                    .AddRecommendationRequiresSpellbook()
+                    .AddRecommendationHasFeature(FeatureRefs.PiercingSpell.ToString())
+                    .AddPrerequisiteFeature(FeatureRefs.PiercingSpell.ToString())
+                    .AddToGroups(FeatureGroup.MythicAbility)
+                    .AddFacts([ConfigureAbility()])
+                    .Configure();
+                FeatureConfigurator.For(FeatureRefs.PiercingSpell)
+                    .AddToIsPrerequisiteFor(x)
+                    .Configure();
+            }
         }
         // edit
         internal static string ability = "AutoPiercing-ability";
