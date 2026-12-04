@@ -1,8 +1,9 @@
-*** Unreleased
+*** 1.25.2
  - Compatibility with Ebon's Content Mod, my ray spells now should split targets if the original target dies if Ebon's mod is installed
  - New Mythic Ability, Limitless Aspects. Infinite rounds per day for Shifter aspects
  - Update base game item Explosion Ring (old KM that I add to the shop) to have an actual description
  - Add Ring of Decadence to my vendor (because Vael says he's tired of cheating it in)
+ - Fix AutoIntensify not being able to be selected when TTT Base is also installed
 *** 1.25.1
  - Fix Devastating Form toggle having wrong name/description
  - Also change it to requiring Limitless Rage over Master Shapeshifter 
