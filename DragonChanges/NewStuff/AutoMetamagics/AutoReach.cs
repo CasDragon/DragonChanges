@@ -9,6 +9,7 @@ using Kingmaker.UnitLogic.Abilities;
 using Kingmaker.UnitLogic.ActivatableAbilities;
 using Kingmaker.UnitLogic.Buffs.Blueprints;
 using Kingmaker.UnitLogic.Commands.Base;
+using UnityEngine;
 
 namespace DragonChanges.NewStuff.AutoMetamagics
 {
@@ -19,6 +20,7 @@ namespace DragonChanges.NewStuff.AutoMetamagics
         // don't edit
         internal const string featurename = $"{feature}.name";
         internal const string featuredescription = $"{feature}.description";
+        private static readonly Sprite icon = MicroAssetUtil.GetAssemblyResourceSprite("Abilities.AutoReach.png");
         [DragonConfigure]
         public static void Configure()
         {
@@ -43,10 +45,10 @@ namespace DragonChanges.NewStuff.AutoMetamagics
                 .SetDisplayName(featurename)
                 .SetDescription(featuredescription)
                 .AddRecommendationRequiresSpellbook()
-                .AddRecommendationHasFeature(FeatureRefs.ReachSpellFeat.Reference.Get())
-                .AddPrerequisiteFeature(FeatureRefs.ReachSpellFeat.Reference.Get())
+                .AddRecommendationHasFeature(FeatureRefs.ReachSpellFeat.ToString())
+                .AddPrerequisiteFeature(FeatureRefs.ReachSpellFeat.ToString())
                 .AddToGroups(FeatureGroup.MythicAbility)
-                .AddFacts(new() { ConfigureAbility() })
+                .AddFacts([ConfigureAbility()])
                 .Configure();
             FeatureConfigurator.For(FeatureRefs.ReachSpellFeat)
                 .AddToIsPrerequisiteFor(x)
@@ -76,7 +78,7 @@ namespace DragonChanges.NewStuff.AutoMetamagics
                 .SetActivationType(AbilityActivationType.Immediately)
                 .SetActivateWithUnitCommand(UnitCommand.CommandType.Swift)
                 .SetBuff(ConfigureBuff())
-                .SetIcon(MicroAssetUtil.GetAssemblyResourceSprite("Abilities.AutoReach.png"))
+                .SetIcon(icon)
                 .Configure();
         }
         // edit
@@ -100,7 +102,7 @@ namespace DragonChanges.NewStuff.AutoMetamagics
                 .SetIsClassFeature(true)
                 .SetStacking(StackingType.Ignore)
                 .SetRanks(0)
-                .SetIcon(MicroAssetUtil.GetAssemblyResourceSprite("Abilities.AutoReach.png"))
+                .SetIcon(icon)
                 .Configure();
         }
     }

@@ -150,6 +150,8 @@ New Content:
         Backdown:
             https://www.d20pfsrd.com/feats/3rd-party-feats/feats-raven-king-press/backdown-combat/
             Buffed the DC to 10 + 1/2 character level + STR bonus + Intimidate, so it's not shit in Wrath
+        Hexer's Delight:
+            Gives 5 DC to hexes, can be taken 4 times (for a total of 20 DC)
         
     New Mythic Feats:
         Ascendant Critical:
@@ -217,7 +219,8 @@ Base Game Changes:
         Add Lion's Claw (toggleable)
         AddsExplosion Ring (Requires DragonFixes to function correctly, it's old KM item) (toggleable)
         Add Acerbic Ring (Old KM item, no idea if it actually works or not) (toggleable)        
-        Add Cold Iron Arrow Quiver (toggleable)        
+        Add Cold Iron Arrow Quiver (toggleable)  
+        Add Ring of Decadence (toggleable)      
         
     Classes:
         Dragon Disciple:

@@ -1,9 +1,9 @@
 ﻿using BlueprintCore.Blueprints.Configurators.UnitLogic.ActivatableAbilities;
 using BlueprintCore.Blueprints.CustomConfigurators.Classes;
 using BlueprintCore.Blueprints.CustomConfigurators.UnitLogic.Buffs;
-using BlueprintCore.Blueprints.References;
 using BlueprintCore.Utils;
 using DragonChanges.Utils;
+using DragonLibrary.ModRefs;
 using DragonLibrary.Utils;
 using Kingmaker.Blueprints;
 using Kingmaker.Blueprints.Classes;
@@ -11,6 +11,7 @@ using Kingmaker.UnitLogic.Abilities;
 using Kingmaker.UnitLogic.ActivatableAbilities;
 using Kingmaker.UnitLogic.Buffs.Blueprints;
 using Kingmaker.UnitLogic.Commands.Base;
+using UnityEngine;
 using static TabletopTweaks.Core.MechanicsChanges.MetamagicExtention;
 
 namespace DragonChanges.NewStuff.AutoMetamagics
@@ -23,6 +24,7 @@ namespace DragonChanges.NewStuff.AutoMetamagics
         // don't edit
         internal const string featurename = $"{feature}.name";
         internal const string featuredescription = $"{feature}.description";
+        private static readonly Sprite icon = MicroAssetUtil.GetAssemblyResourceSprite("Abilities.AutoEncourage.png");
         [DragonConfigure]
         public static void Configure()
         {
@@ -51,7 +53,7 @@ namespace DragonChanges.NewStuff.AutoMetamagics
         }
         public static void ConfigureEnabled()
         {
-            SimpleBlueprint encourage = BlueprintTool.GetRef<BlueprintFeatureReference>("392608e8033a409ab96afdfbf315e028").GetBlueprint();
+            SimpleBlueprint encourage = BlueprintTool.Get<BlueprintFeature>(TTTBaseRefs.EncouragingSpellFeat);
             BlueprintFeature x = FeatureConfigurator.New(feature, featureguid)
                 .SetDisplayName(featurename)
                 .SetDescription(featuredescription)
@@ -59,9 +61,9 @@ namespace DragonChanges.NewStuff.AutoMetamagics
                 .AddRecommendationHasFeature(encourage)
                 .AddPrerequisiteFeature(encourage)
                 .AddToGroups(FeatureGroup.MythicAbility)
-                .AddFacts(new() { ConfigureAbility() })
+                .AddFacts([ConfigureAbility()])
                 .Configure();
-            FeatureConfigurator.For("392608e8033a409ab96afdfbf315e028")
+            FeatureConfigurator.For(encourage)
                 .AddToIsPrerequisiteFor(x)
                 .Configure();
         }
@@ -89,7 +91,7 @@ namespace DragonChanges.NewStuff.AutoMetamagics
                 .SetActivationType(AbilityActivationType.Immediately)
                 .SetActivateWithUnitCommand(UnitCommand.CommandType.Swift)
                 .SetBuff(ConfigureBuff())
-                .SetIcon(MicroAssetUtil.GetAssemblyResourceSprite("Abilities.AutoEncourage.png"))
+                .SetIcon(icon)
                 .Configure();
         }
         // edit
@@ -113,7 +115,7 @@ namespace DragonChanges.NewStuff.AutoMetamagics
                 .SetIsClassFeature(true)
                 .SetStacking(StackingType.Ignore)
                 .SetRanks(0)
-                .SetIcon(MicroAssetUtil.GetAssemblyResourceSprite("Abilities.AutoEncourage.png"))
+                .SetIcon(icon)
                 .Configure();
         }
     }

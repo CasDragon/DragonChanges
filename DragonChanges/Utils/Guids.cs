@@ -285,7 +285,7 @@ namespace DragonChanges.Utils
         internal const string FreedomOfMovementCommunal = "289cd74f-8abc-4f3c-a00f-4799569bc611";
         internal const string LimitlessAspect = "bf3e315f-1b70-4769-ac9a-453cdeafd09e";
         internal const string RobeOfRiftsFeature = "951554a5-d48b-48d7-a255-435e9638ace6";
-        internal const string guid5 = "1b37004c-ed85-402e-8e54-7402b436936b";
+        internal const string HexDelight = "1b37004c-ed85-402e-8e54-7402b436936b";
         internal const string guid6 = "23621246-72b5-4080-aae0-27110a0393ac";
         internal const string guid7 = "1d43aed0-2cd8-4f73-86aa-2409944ea63a";
         internal const string guid8 = "4ea07178-1f00-486f-bc93-99e4c4a59ae9";

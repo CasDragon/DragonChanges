@@ -48,6 +48,8 @@ public class BaseGameItems
         Main.log.Log("Add ColdIronArrowsQuiverItem to anevia vendor");
         AneviaVendor.AddItem(ItemEquipmentUsableRefs.ColdIronArrowsQuiverItem.Reference.Get(),
             AneviaVendor.ItemType.Arrows, 10);
+        Main.log.Log("Add RingOfDecadenceItem to vendor");
+        AneviaVendor.AddItem(ItemEquipmentRingRefs.RingOfDecadenceItem.Reference.Get(), AneviaVendor.ItemType.Ring);
     }
 
     public const string RingOfBigBoomDescription = "This ring grants its wearer a +12 damage bonus to bomb damage and the ability to cast slow spell twice per day as a 5th level wizard.";
