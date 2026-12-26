@@ -1,3 +1,7 @@
+*** 1.25.4
+ - Fixed Griffon mount points (Thanks to Onmi for doing the incredibly frustrating and tedious and annoying and frustrating and annoying and laborious and frustrating work that I gave up on)
+ - Give Griffon mount proper description and level 7 rank up feature
+ - Fixed Unicorn mount points (Thanks to Onmi for doing the incredibly frustrating and tedious and annoying and frustrating and annoying and laborious and frustrating work that I gave up on)
 *** 1.25.3
  - Also fix AutoPiercing selection issue with TTT Base installed 
 *** 1.25.2

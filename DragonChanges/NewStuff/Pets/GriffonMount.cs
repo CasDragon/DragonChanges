@@ -9,10 +9,12 @@ using Kingmaker.Blueprints.Classes;
 using Kingmaker.Blueprints.Root;
 using Kingmaker.Designers.Mechanics.Facts;
 using Kingmaker.EntitySystem.Stats;
+using Kingmaker.Enums;
 using Kingmaker.Modding;
 using Kingmaker.UnitLogic.Buffs;
 using Kingmaker.UnitLogic.FactLogic;
 using Kingmaker.UnitLogic.Mechanics;
+using Kingmaker.UnitLogic.Mechanics.Properties;
 using Kingmaker.Utility;
 using Kingmaker.View;
 using Kingmaker.Visual.Mounts;
@@ -29,7 +31,7 @@ namespace DragonChanges.NewStuff.Pets
         internal const string settingName = "griffonmount";
         internal const string settingDescription = "Adds a new griffon mount, and then adds it to mount selections";
         internal const string featurename = "Animal Companion - Griffon";
-        internal const string featuredescription = "MOUNTING IS VISUALLY BROKEN\nTODO";
+        internal const string featuredescription = "{g|Encyclopedia:Size}Size{/g}: Large {g|Encyclopedia:Speed}Speed{/g}: 50 ft. {g|Encyclopedia:Armor_Class}AC{/g}: +4 natural armor {g|Encyclopedia:Attack}Attacks{/g}: bite ({g|Encyclopedia:Dice}1d6{/g}) {g|Encyclopedia:Ability_Scores}Ability scores{/g}: {g|Encyclopedia:Strength}Str{/g} 10, {g|Encyclopedia:Dexterity}Dex{/g} 17, {g|Encyclopedia:Constitution}Con{/g} 14, {g|Encyclopedia:Intelligence}Int{/g} 5, {g|Encyclopedia:Wisdom}Wis{/g} 13, {g|Encyclopedia:Charisma}Cha{/g} 8 Special qualities: flying attack, immunity to ground-based effects, such as difficult terrain. At 7th level, a griffon gains Dex +2, Con +2, 2 claw attacks (1d4), and the {g|FeatureHeavyLanding}heavy landing{/g} and {g|FeaturePounce}pounce{/g} abilities.";
         //
         [DragonLocalizedString(GriffonFeatureName, featurename)]
         internal const string GriffonFeatureName = "griffonmountfeature.name";
@@ -54,51 +56,53 @@ namespace DragonChanges.NewStuff.Pets
                     .Configure();
                 UnitConfigurator.New(GriffonUnit, Guids.GriffonMountUnit)
                     .Configure();
+                GriffonUpgrade.ConfigureDummy();
             }
         }
         public static BlueprintFeature CreateGriffonMountFeature(BlueprintUnit griffonmountunit)
         {
             Main.log.Log("Creating griffon mount feature");
-            var x = new ContextValue();
-            x.ValueType = ContextValueType.Simple;
-            x.Value = 0;
-            x.ValueRank = Kingmaker.Enums.AbilityRankType.Default;
-            x.Property = Kingmaker.UnitLogic.Mechanics.Properties.UnitProperty.None;
-            x.m_AbilityParameter = AbilityParameterType.Level;
             return FeatureConfigurator.New(GriffonFeature, Guids.GriffonMountFeature)
                 .AddPet(pet: griffonmountunit,
-                        type: Kingmaker.Enums.PetType.AnimalCompanion,
-                        progressionType: Kingmaker.Enums.PetProgressionType.AnimalCompanion,
-                        levelRank: FeatureRefs.AnimalCompanionRank.Reference.Get(),
-                        upgradeFeature: FeatureRefs.AnimalCompanionUpgradeHorse.Reference.Get(),
-                        upgradeLevel: 4,
+                        type: PetType.AnimalCompanion,
+                        progressionType: PetProgressionType.AnimalCompanion,
+                        levelRank: FeatureRefs.AnimalCompanionRank.ToString(),
+                        upgradeFeature: GriffonUpgrade.ConfigureEnabled(),
+                        upgradeLevel: 7,
                         useContextValueLevel: false,
                         forceAutoLevelup: false,
                         destroyPetOnDeactivate: false,
-                        levelContextValue: x)
+                        levelContextValue: new ContextValue()
+                        {
+                            ValueType = ContextValueType.Simple,
+                            Value = 0,
+                            ValueRank = AbilityRankType.Default,
+                            Property = UnitProperty.None,
+                            m_AbilityParameter = AbilityParameterType.Level
+                        })
                 .AddPrerequisitePet(noCompanion: true)
-                .AddBuffExtraEffects(checkedBuff: BuffRefs.MountedBuff.Reference.Get(),
-                        extraEffectBuff: BuffRefs.AnimalCompanionFeatureHorseBuff.Reference.Get(),
+                .AddBuffExtraEffects(checkedBuff: BuffRefs.MountedBuff.ToString(),
+                        extraEffectBuff: BuffRefs.HippogriffFlyingAttackRiderBuff.ToString(),
                         useBaffContext: false)
                 .SetDisplayName(GriffonFeatureName)
                 .SetDescription(GriffonFeatureDescription)
                 .SetReapplyOnLevelUp(true)
                 .SetIsClassFeature(true)
                 //.SetIcon("assets/icons/griffonmount.png")
-                .AddFeatureToPet(FeatureRefs.MagicalBeastType.Reference.Get())
+                .AddFeatureToPet(FeatureRefs.MagicalBeastType.ToString())
                 .Configure();
         }
         public static BlueprintUnit CreateGriffonMount()
         {
             Main.log.Log("Creating griffon mount unit");
             BlueprintUnit oghorse = TTTHelpers.CreateCopy<BlueprintUnit>(UnitRefs.AnimalCompanionUnitHorse.Reference.Get());
-            Polymorph phorse = BuffRefs.ShifterWildShapeGriffonBuff.Reference.Get().GetComponent<Polymorph>();
+            Polymorph phorse = BuffRefs.ShifterWildShapeGriffonBuff.Reference.Get().GetComponent<Polymorph>()!;
             return UnitConfigurator.New(GriffonUnit, Guids.GriffonMountUnit)
                 .CopyFrom(oghorse, typeof(AddClassLevels), typeof(CMDBonusAgainstManeuvers))
-                .SetPrefab(phorse.m_Prefab.AssetId)
-                .SetType(UnitTypeRefs.EagleGiant.Reference.Get())
+                .SetPrefab(phorse!.m_Prefab.AssetId)
+                .SetType(UnitTypeRefs.EagleGiant.ToString())
                 .SetPortrait(phorse.m_Portrait)
-                .AddSecondaryAttacks(ItemWeaponRefs.Talon1d4.Reference.Get(), ItemWeaponRefs.Talon1d4.Reference.Get())
+                .AddSecondaryAttacks(ItemWeaponRefs.Talon1d4.ToString(), ItemWeaponRefs.Talon1d4.ToString())
                 .SetStrength(10)
                 .SetDexterity(17)
                 .SetConstitution(14)
@@ -112,25 +116,25 @@ namespace DragonChanges.NewStuff.Pets
                 .AddResurrectOnRest()
                 .AddLockEquipmentSlot(slotType: LockEquipmentSlot.SlotType.MainHand)
                 .AddLockEquipmentSlot(slotType: LockEquipmentSlot.SlotType.OffHand)
-                .AddFacts(facts: [FeatureRefs.HeadLocatorFeature.Reference.Get()])
+                .AddFacts(facts: [FeatureRefs.HeadLocatorFeature.ToString()])
                 .SetGender(Gender.Male)
-                .SetSize(Kingmaker.Enums.Size.Large)
+                .SetSize(Size.Large)
                 .SetIsLeftHanded(false)
-                .SetAlignment(Kingmaker.Enums.Alignment.TrueNeutral)
-                .SetFaction(FactionRefs.Neutrals.Reference.Get())
+                .SetAlignment(Alignment.TrueNeutral)
+                .SetFaction(FactionRefs.Neutrals.ToString())
                 .SetBrain("cf986dd7ba9d4ec46ad8a3a0406d02ae")
                 .SetBaseAttackBonus(0)
                 .SetMaxHP(0)
                 .SetIsCheater(false)
                 .SetIsFake(false)
                 .SetSkills(oghorse.Skills)
-                .SetAddFacts([UnitFactRefs.NaturalArmor4.Reference.Get(),
-                                UnitFactRefs.ReducedReach.Reference.Get(),
-                                FeatureRefs.TripDefenseFourLegs.Reference.Get(),
-                                FeatureRefs.AnimalCompanionSlotFeature.Reference.Get(),
-                                FeatureRefs.AnimalType.Reference.Get(),
-                                FeatureRefs.AnimalCompanionNotUpgradedHorse.Reference.Get(),
-                                FeatureRefs.AnimalCompanionScent30.Reference.Get()])
+                .SetAddFacts([UnitFactRefs.NaturalArmor4.ToString(),
+                                UnitFactRefs.ReducedReach.ToString(),
+                                FeatureRefs.TripDefenseFourLegs.ToString(),
+                                FeatureRefs.AnimalCompanionSlotFeature.ToString(),
+                                FeatureRefs.AnimalType.ToString(),
+                                FeatureRefs.HippogriffFlyingAttackFeature.ToString(),
+                                FeatureRefs.HippogriffImmunitytoGroundFeature.ToString()])
                 .SetColor(new Color(0.15f, 0.15f, 0.15f, 1.0f))
                 .SetVisual(oghorse.Visual)
                 .SetBody(oghorse.Body)
@@ -143,7 +147,7 @@ namespace DragonChanges.NewStuff.Pets
         [HarmonyPatch(typeof(OwlcatModificationsManager))]
         public static class PatchUnicornOnLoad
         {
-            internal static string griffonprefab = BuffRefs.ShifterWildShapeGriffonBuff.Reference.Get().GetComponent<Polymorph>().m_Prefab.AssetId;
+            private static string griffonprefab = BuffRefs.ShifterWildShapeGriffonBuff.Reference.Get().GetComponent<Polymorph>()!.m_Prefab.AssetId;
 
             [HarmonyPostfix]
             [HarmonyPatch(nameof(OwlcatModificationsManager.OnResourceLoaded))]
@@ -174,38 +178,16 @@ namespace DragonChanges.NewStuff.Pets
 
             public static void PatchUnicornAsset(UnitEntityView view)
             {
-                var offsets = view.gameObject.AddComponent<MountOffsets>();
-
-                offsets.Root = view.Pelvis.FindChildRecursive("Chest_M");
-                offsets.RootBattle = view.Pelvis.FindChildRecursive("Chest_M");
-                offsets.Root.position = new Vector3(0.238000005f, -0.31400007f, 0.0269999616f);
-                offsets.RootBattle.position = new Vector3(0.238000005f, -0.31400007f, 0.0269999616f);
-
-                offsets.PelvisIkTarget = CreateMountBone(view.Pelvis.FindChildRecursive("Chest_M"),
-                    "Pelvis",
-                    new Vector3(-0.003f, 0.016f, 0.001f));
-                //new Vector3(0.7602f, 180f, 0f));
-                offsets.LeftFootIkTarget = CreateMountBone(view.Pelvis.FindChildRecursive("Chest_M"),
-                    "LeftFoot",
-                    new Vector3(-0.194f, 0.28f, 0.394f),
-                    new Vector3(0.0351804f, -0.1939332f, 0.9660344f));
-                offsets.RightFootIkTarget = CreateMountBone(view.Pelvis.FindChildRecursive("Chest_M"),
-                    "RightFoot",
-                    new Vector3(0.177f, 0.335f, -0.323f),
-                    new Vector3(0.04588f, -0.35238f, -0.14885775f));
-                offsets.LeftKneeIkTarget = CreateMountBone(view.Pelvis.FindChildRecursive("Chest_M"),
-                    "LeftKnee",
-                    new Vector3(-0.243f, 0.066f, 0.204f));
-                //new Vector3(359.9774f, 0f, 149.1742f));
-                offsets.RightKneeIkTarget = CreateMountBone(view.Pelvis.FindChildRecursive("Chest_M"),
-                    "RightKnee",
-                    new Vector3(-0.011f, 0.181f, -0.359f));
-                //new Vector3(359.9774f, 0f, 337.0312f));
-
-                offsets.Hands = CreateMountBone(view.Pelvis.FindChildRecursive("Locator_Head_01"),
-                    "Hands",
-                    new Vector3(-0.265f, -0.24f, -0.103f));
-                //new Vector3(359.9774f, 0f, 337.0312f));
+                MountOffsets mountOffsets = view.gameObject.AddComponent<MountOffsets>();
+                Vector3? rotOffset = new Vector3(0f, 0f, 0f);
+                mountOffsets.Root = CreateMountBone(view.gameObject.transform, "Pelvis", new Vector3(0f, 0f, 0f), rotOffset);
+                mountOffsets.RootBattle = mountOffsets.Root;
+                mountOffsets.PelvisIkTarget = CreateMountBone(view.Pelvis.FindChildRecursive("Chest_M"), "Pelvis", new Vector3(0f, 0f, 0f), rotOffset);
+                mountOffsets.LeftFootIkTarget = CreateMountBone(view.Pelvis.FindChildRecursive("Chest_M"), "LeftFoot", new Vector3(0f, 0f, 0f), new Vector3(0f, 0f, 0f));
+                mountOffsets.RightFootIkTarget = CreateMountBone(view.Pelvis.FindChildRecursive("Chest_M"), "RightFoot", new Vector3(0f, 0f, 0f), new Vector3(0f, 0f, 0f));
+                mountOffsets.LeftKneeIkTarget = CreateMountBone(view.Pelvis.FindChildRecursive("Chest_M"), "LeftKnee", new Vector3(0f, 0f, 0f), rotOffset);
+                mountOffsets.RightKneeIkTarget = CreateMountBone(view.Pelvis.FindChildRecursive("Chest_M"), "RightKnee", new Vector3(0f, 0f, 0f), rotOffset);
+                mountOffsets.Hands = CreateMountBone(view.Pelvis.FindChildRecursive("Chest_M"), "Hands", new Vector3(0f, 0f, 0f), rotOffset);
 
 
                 var offsetConfig = ScriptableObject.CreateInstance<RaceMountOffsetsConfig>();
@@ -245,13 +227,13 @@ namespace DragonChanges.NewStuff.Pets
                     HandsMappingWeight = 0.7f,
                 }
                     ];
-                offsets.OffsetsConfig = offsetConfig;
+                mountOffsets.OffsetsConfig = offsetConfig;
                 var horse = ResourcesLibrary.TryGetResource<UnitEntityView>(UnitRefs.SableMarineAnimalCompanionHippogriff.Reference.Get().Prefab.AssetId);
-                var horseobj = UnityEngine.Object.Instantiate(horse.GetComponent<MountOffsets>());
+                var horseobj = UnityEngine.Object.Instantiate(horse!.GetComponent<MountOffsets>());
                 //offsets.OffsetsConfig = horseobj.OffsetsConfig;
-                offsets.MediumOffsetsConfig = horseobj.MediumOffsetsConfig;
-                offsets.LargeOffsetsConfig = horseobj.LargeOffsetsConfig;
-                offsets.MediumOffsetsConfig = horseobj.MediumOffsetsConfig;
+                mountOffsets.MediumOffsetsConfig = horseobj.MediumOffsetsConfig;
+                mountOffsets.LargeOffsetsConfig = horseobj.LargeOffsetsConfig;
+                mountOffsets.MediumOffsetsConfig = horseobj.MediumOffsetsConfig;
             }
         }
     }

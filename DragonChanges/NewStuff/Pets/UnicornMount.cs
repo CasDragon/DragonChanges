@@ -8,9 +8,11 @@ using Kingmaker.Blueprints;
 using Kingmaker.Blueprints.Classes;
 using Kingmaker.Blueprints.Root;
 using Kingmaker.Designers.Mechanics.Facts;
+using Kingmaker.Enums;
 using Kingmaker.Modding;
 using Kingmaker.UnitLogic.FactLogic;
 using Kingmaker.UnitLogic.Mechanics;
+using Kingmaker.UnitLogic.Mechanics.Properties;
 using Kingmaker.View;
 using Kingmaker.Visual.Mounts;
 using Owlcat.Runtime.Core.Utils;
@@ -55,12 +57,6 @@ namespace DragonChanges.NewStuff.Pets
         public static BlueprintFeature CreateUnicornMountFeature(BlueprintUnit unicornmountunit)
         {
             Main.log.Log("Creating unicorn mount feature");
-            var x = new ContextValue();
-            x.ValueType = ContextValueType.Simple;
-            x.Value = 0;
-            x.ValueRank = Kingmaker.Enums.AbilityRankType.Default;
-            x.Property = Kingmaker.UnitLogic.Mechanics.Properties.UnitProperty.None;
-            x.m_AbilityParameter = AbilityParameterType.Level;
             return FeatureConfigurator.New(UnicornFeature, Guids.UnicornMountFeature)
                 .AddPet(pet: unicornmountunit,
                         type: Kingmaker.Enums.PetType.AnimalCompanion,
@@ -71,7 +67,14 @@ namespace DragonChanges.NewStuff.Pets
                         useContextValueLevel: false,
                         forceAutoLevelup: false,
                         destroyPetOnDeactivate: false,
-                        levelContextValue: x)
+                        levelContextValue: new ContextValue()
+                        {
+                            ValueType = ContextValueType.Simple,
+                            Value = 0,
+                            ValueRank = AbilityRankType.Default,
+                            Property = UnitProperty.None,
+                            m_AbilityParameter = AbilityParameterType.Level
+                        })
                 .AddPrerequisitePet(noCompanion: true)
                 .AddBuffExtraEffects(checkedBuff: BuffRefs.MountedBuff.Reference.Get(),
                         extraEffectBuff: BuffRefs.AnimalCompanionFeatureHorseBuff.Reference.Get(),
@@ -98,9 +101,9 @@ namespace DragonChanges.NewStuff.Pets
                 .AddFacts(facts: [FeatureRefs.HeadLocatorFeature.Reference.Get()])
                 .SetType(phorse.Type)
                 .SetGender(Gender.Male)
-                .SetSize(Kingmaker.Enums.Size.Large)
+                .SetSize(Size.Large)
                 .SetIsLeftHanded(false)
-                .SetAlignment(Kingmaker.Enums.Alignment.TrueNeutral)
+                .SetAlignment(Alignment.TrueNeutral)
                 .SetFaction(FactionRefs.Neutrals.Reference.Get())
                 .SetBrain("cf986dd7ba9d4ec46ad8a3a0406d02ae")
                 .SetPrefab(phorse.Prefab.AssetId)
@@ -174,29 +177,29 @@ namespace DragonChanges.NewStuff.Pets
 
                 offsets.PelvisIkTarget = CreateMountBone(view.Pelvis.FindChildRecursive("Locator_Torso_Upper_02"),
                     "Pelvis",
-                    new Vector3(0f, 0.361f, 0.065f),
-                    new Vector3(0.7602f, 180f, 0f));
+                    new Vector3(0f, 0.4346f, 0.3931f),
+                    new Vector3(0.14f, 0f, 0f));
                 offsets.LeftFootIkTarget = CreateMountBone(view.Pelvis.FindChildRecursive("Locator_Torso_Upper_02"),
                     "LeftFoot",
-                    new Vector3(0.425f, -0.3506f, -0.1074f),
-                    new Vector3(334.9193f, 94.9215f, 322.0144f));
+                    new Vector3(0.0f, 0.4346f, 0.3931f),
+                    new Vector3(0.14f, 0.0f, 0.0f));
                 offsets.RightFootIkTarget = CreateMountBone(view.Pelvis.FindChildRecursive("Locator_Torso_Upper_02"),
                     "RightFoot",
-                    new Vector3(-0.425f, -0.3506f, -0.1074f),
-                    new Vector3(11.3555f, 92.1214f, 144.7181f));
+                    new Vector3(0.0f, 0.4346f, 0.3931f),
+                    new Vector3(0.14f, 0.0f, 0.0f));
                 offsets.LeftKneeIkTarget = CreateMountBone(view.Pelvis.FindChildRecursive("Locator_Torso_Upper_02"),
                     "LeftKnee",
-                    new Vector3(0.386f, 0.0652f, -0.275f),
-                    new Vector3(359.9774f, 0f, 149.1742f));
+                    new Vector3(0.0f, 0.4346f, 0.3931f),
+                    new Vector3(0.14f, 0.0f, 0.0f));
                 offsets.RightKneeIkTarget = CreateMountBone(view.Pelvis.FindChildRecursive("Locator_Torso_Upper_02"),
                     "RightKnee",
-                    new Vector3(-0.386f, 0.0652f, -0.275f),
-                    new Vector3(359.9774f, 0f, 337.0312f));
+                    new Vector3(0.0f, 0.4346f, 0.3931f),
+                    new Vector3(0.14f, 0.0f, 0.0f));
 
-                offsets.Hands = CreateMountBone(view.Pelvis.FindChildRecursive("Locator_Head_00"),
+                offsets.Hands = CreateMountBone(view.Pelvis.FindChildRecursive("Locator_Torso_Upper_02"),
                     "Hands",
-                    new Vector3(0f, 0.5108f, -0.5856f),
-                    new Vector3(359.9774f, 0f, 337.0312f));
+                    new Vector3(0.0f, 0.4346f, 0.3931f),
+                    new Vector3(0.14f, 0.0f, 0.0f));
 
 
                 var offsetConfig = ScriptableObject.CreateInstance<RaceMountOffsetsConfig>();
@@ -238,7 +241,7 @@ namespace DragonChanges.NewStuff.Pets
                     ];
                 offsets.OffsetsConfig = offsetConfig;
                 var horse = ResourcesLibrary.TryGetResource<UnitEntityView>(UnitRefs.AnimalCompanionUnitHorse_Large.Reference.Get().Prefab.AssetId);
-                var horseobj = UnityEngine.Object.Instantiate(horse.GetComponent<MountOffsets>());
+                var horseobj = UnityEngine.Object.Instantiate(horse!.GetComponent<MountOffsets>());
                 //offsets = horseobj;
                 //offsets.OffsetsConfig = horseobj.OffsetsConfig;
                 offsets.MediumOffsetsConfig = horseobj.MediumOffsetsConfig;
