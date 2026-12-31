@@ -1,15 +1,9 @@
 ﻿using BlueprintCore.Blueprints.Configurators.Items.Equipment;
 using BlueprintCore.Blueprints.References;
-using DragonChanges.NewStuff;
 using DragonChanges.Utils;
 using Kingmaker.Blueprints.Items.Equipment;
 using Kingmaker.Enums;
 using Kingmaker.UnitLogic.Abilities.Blueprints;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using DragonChanges.NewStuff.VendorStuff;
 
 namespace DragonChanges.NewItems.Scrolls
@@ -44,6 +38,7 @@ namespace DragonChanges.NewItems.Scrolls
                 .SetIcon(MicroAssetUtil.GetAssemblyResourceSprite("Abilities.SuperLongArms.png"))
                 .Configure();
             AneviaVendor.AddItem(scroll, AneviaVendor.ItemType.Scroll, 99);
+            RandomHelpers.AddScrollToCrafting(scroll);
         }
     }
 }

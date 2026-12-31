@@ -56,5 +56,6 @@ public class AcidRayScroll
             .SetIcon(MicroAssetUtil.GetAssemblyResourceSprite(spritepath))
             .Configure();
         AneviaVendor.AddItem(scroll, AneviaVendor.ItemType.Scroll, 99);
+        RandomHelpers.AddScrollToCrafting(scroll);
     }
 }

@@ -56,5 +56,6 @@ public class ColdRayScroll
             .SetIcon(MicroAssetUtil.GetAssemblyResourceSprite(spritepath));
         var scroll = scrollconfig.Configure();
         AneviaVendor.AddItem(scroll, AneviaVendor.ItemType.Scroll, 99);
+        RandomHelpers.AddScrollToCrafting(scroll);
     }
 }

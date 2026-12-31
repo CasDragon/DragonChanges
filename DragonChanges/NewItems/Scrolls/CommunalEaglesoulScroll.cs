@@ -44,6 +44,7 @@ namespace DragonChanges.NewItems.Scrolls
                 .SetIcon(ItemEquipmentUsableRefs.ScrollOfEaglesoul.Reference.Get().Icon)
                 .Configure();
             AneviaVendor.AddItem(scroll, AneviaVendor.ItemType.Scroll, 99);
+            RandomHelpers.AddScrollToCrafting(scroll);
         }
     }
 }

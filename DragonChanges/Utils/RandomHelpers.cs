@@ -4,6 +4,8 @@ using BlueprintCore.Utils;
 using BlueprintCore.Utils.Types;
 using Kingmaker.Blueprints;
 using Kingmaker.Blueprints.Classes.Spells;
+using Kingmaker.Blueprints.Items.Equipment;
+using Kingmaker.Craft;
 using Kingmaker.UnitLogic.Abilities.Blueprints;
 
 namespace DragonChanges.Utils;
@@ -25,5 +27,18 @@ public class RandomHelpers
             SpellListConfigurator.For(thas)
                 .AddToSpellsByLevel(x)
                 .Configure();
+    }
+
+    private static CraftRoot? craftRoot;
+    public static void AddScrollToCrafting(BlueprintItemEquipmentUsable scroll)
+    {
+        craftRoot ??= CraftRootRefs.CraftRoot.Reference.Get();
+        craftRoot.m_ScrollsItems.Add(scroll.ToReference<BlueprintItemEquipmentUsableReference>());
+    }
+
+    public static void AddPotionToCrafting(BlueprintItemEquipmentUsable potion)
+    {
+        craftRoot ??= CraftRootRefs.CraftRoot.Reference.Get();
+        craftRoot.m_PotionsItems.Add(potion.ToReference<BlueprintItemEquipmentUsableReference>());
     }
 }

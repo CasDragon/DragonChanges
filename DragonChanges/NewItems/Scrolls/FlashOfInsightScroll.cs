@@ -40,5 +40,6 @@ public class FlashOfInsightScroll
             .SetIcon(icon)
             .Configure();
         AneviaVendor.AddItem(scroll, AneviaVendor.ItemType.Scroll, 99);
+        RandomHelpers.AddScrollToCrafting(scroll);
     }
 }

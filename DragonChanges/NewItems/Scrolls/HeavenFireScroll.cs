@@ -1,18 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using BlueprintCore.Blueprints.Configurators.Items;
-using BlueprintCore.Blueprints.Configurators.Items.Equipment;
+﻿using BlueprintCore.Blueprints.Configurators.Items.Equipment;
 using BlueprintCore.Blueprints.References;
-using DragonChanges.NewStuff;
 using DragonChanges.NewStuff.VendorStuff;
 using DragonChanges.Utils;
 using DragonLibrary.Utils;
 using Kingmaker.Blueprints.Items.Equipment;
 using Kingmaker.Enums;
-using Kingmaker.UI.SettingsUI;
 
 namespace DragonChanges.NewItems.Scrolls
 {
@@ -63,6 +55,7 @@ namespace DragonChanges.NewItems.Scrolls
                 scrollconfig.SetIcon(ItemEquipmentUsableRefs.ScrollOfHellfireRay.Reference.Get().Icon);
             var scroll = scrollconfig.Configure();
             AneviaVendor.AddItem(scroll, AneviaVendor.ItemType.Scroll, 99);
+            RandomHelpers.AddScrollToCrafting(scroll);
         }
     }
 }

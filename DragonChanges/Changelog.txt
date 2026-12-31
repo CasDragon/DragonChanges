@@ -1,3 +1,5 @@
+*** Unreleased
+ - Make Brew Potions feat work for potions level 1-9 (will rework mythic feat into something else)
 *** 1.25.4
  - Fixed Griffon mount points (Thanks to Onmi for doing the incredibly frustrating and tedious and annoying and frustrating and annoying and laborious and frustrating work that I gave up on)
  - Give Griffon mount proper description and level 7 rank up feature
