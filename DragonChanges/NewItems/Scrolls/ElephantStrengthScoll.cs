@@ -34,7 +34,7 @@ public class ElephantStrengthScoll
             .SetSpendCharges(true)
             .SetCharges(1)
             .SetCasterLevel(11)
-            .SetSpellLevel(2)
+            .SetSpellLevel(4)
             .SetType(UsableItemType.Scroll)
             .AddCopyScroll()
             .SetIcon(icon)

@@ -4,6 +4,7 @@ using BlueprintCore.Blueprints.CustomConfigurators.UnitLogic.Abilities;
 using BlueprintCore.Blueprints.References;
 using BlueprintCore.Conditions.Builder;
 using BlueprintCore.Utils.Types;
+using DragonChanges.NewItems.Potions;
 using DragonChanges.NewItems.Scrolls;
 using DragonChanges.NewSpells.Buffs;
 using DragonChanges.Utils;
@@ -48,6 +49,7 @@ public static class BluntImpact
             Main.log.Log($"{ability} disabled, configuring dummy");
             BluntImpactBuff.ConfigureDummy();
             BluntImpactScroll.ConfigureDummy();
+            BluntImpactPotion.ConfigureDummy();
             ConfigureDummy();
         }
     }
@@ -109,6 +111,7 @@ public static class BluntImpact
             .SetAvailableMetamagic(Metamagic.Quicken | Metamagic.Extend | Metamagic.Heighten | Metamagic.CompletelyNormal)
             .Configure();
         BluntImpactScroll.ConfigureEnabled(x, icon);
+        BluntImpactPotion.ConfigureEnabled(x, icon);
         RandomHelpers.AddToThassilonian(x, 3);
         return x;
     }

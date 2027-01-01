@@ -19,7 +19,12 @@ New Content:
             
     New Backgrounds:
         Lycan:
+            In Wanderer selection
             Mobility/Perception, compat with HA where it qualifies for Aspect of the Beast
+        Undead:
+            In Wanderer selection
+            Just gives UndeadImmunities feature, stupid overpowered. (Disabled by default)
+            For Raf
             
     New Classes:
         BuildsEnjoyer:
@@ -250,7 +255,12 @@ Base Game Changes:
     Mythic Abilities:
         Any Means Necessary (Hell Knight mythic ability):
             Grants fire immunity and 2d8 to weapon attacks (toggleable) - You can get fire/crit/sneak attack immunity with a dip in sorcer with fire elememt bloodline and mythic that gives capstone immediately, so this isn't OP
-           
+            
+    Brew Potions:
+        Now works for all potion levels, 1-9, just like Scribe Scrolls
+        Didn't add new Alchemist set items yet so 7-9 uses set 6
+    Mythic Brew Potion:
+        TODO: Rework           
     Insightful Contemplation:
         Adds a WIS buff to Insightful Contemplation, added for Cyrix (toggleable)
     Mythic Weapon Focus/Specialization:

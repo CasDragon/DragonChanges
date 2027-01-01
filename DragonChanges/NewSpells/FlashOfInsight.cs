@@ -3,6 +3,7 @@ using BlueprintCore.Actions.Builder.ContextEx;
 using BlueprintCore.Blueprints.CustomConfigurators.UnitLogic.Abilities;
 using BlueprintCore.Blueprints.References;
 using BlueprintCore.Utils.Types;
+using DragonChanges.NewItems.Potions;
 using DragonChanges.NewItems.Scrolls;
 using DragonChanges.NewSpells.Buffs;
 using DragonChanges.Utils;
@@ -25,7 +26,7 @@ public class FlashOfInsight
     internal const string ability = "flashofinsight";
     internal const string abilityguid = Guids.FlashOfInsightSpell;
     internal const string settingName = "flashofinsight";
-    internal const string settingDescription = "Adds new spell, Flash of Insight. In Paladin spell lists ";
+    internal const string settingDescription = "Adds new spell, Flash of Insight.";
     internal const string iconname = "Abilities.FlashOfInsight.png";
     // don't edit
     internal const string name = "Flash of Insight";
@@ -49,6 +50,7 @@ public class FlashOfInsight
             Main.log.Log($"{ability} disabled, configuring dummy");
             FlashOfInsightBuff.ConfigureDummy();
             FlashOfInsightScroll.ConfigureDummy();
+            FlashOfInsightPotion.ConfigureDummy();
             ConfigureDummy();
         }
     }
@@ -91,6 +93,7 @@ public class FlashOfInsight
                                    Metamagic.CompletelyNormal)
             .Configure();
         RandomHelpers.AddToThassilonian(x, 2);
+        FlashOfInsightPotion.ConfigureEnabled(x, icon);
         FlashOfInsightScroll.ConfigureEnabled(x, icon);
         return x;
     }

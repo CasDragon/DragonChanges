@@ -3,6 +3,7 @@ using BlueprintCore.Actions.Builder.ContextEx;
 using BlueprintCore.Blueprints.CustomConfigurators.UnitLogic.Abilities;
 using BlueprintCore.Blueprints.References;
 using BlueprintCore.Utils.Types;
+using DragonChanges.NewItems.Potions;
 using DragonChanges.NewItems.Scrolls;
 using DragonChanges.NewSpells.Buffs;
 using DragonChanges.Utils;
@@ -48,6 +49,7 @@ public class DragonScales
             Main.log.Log($"{ability} disabled, configuring dummy");
             DragonScalesBuff.ConfigureDummy();
             DragonScaleScroll.ConfigureDummy();
+            DragonScalesPotion.ConfigureDummy();
             ConfigureDummy();
         }
     }
@@ -90,6 +92,7 @@ public class DragonScales
                                    Metamagic.CompletelyNormal)
             .Configure();
         DragonScaleScroll.ConfigureEnabled(x, icon);
+        DragonScalesPotion.ConfigureEnabled(x, icon);
         RandomHelpers.AddToThassilonian(x, 2);
         return x;
     }

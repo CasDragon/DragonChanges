@@ -1,5 +1,8 @@
 *** Unreleased
  - Make Brew Potions feat work for potions level 1-9 (will rework mythic feat into something else)
+   - Note that this doesn't make levels 7-9 craftable by itself, there isn't blueprints for those. Debating on best way to do this myself
+ - Undead background for Raf, just gives UndeadImmunities feature, stupid overpowered. Disabled by default
+ - Add potion version of several of my buff spells, and make them craftable
 *** 1.25.4
  - Fixed Griffon mount points (Thanks to Onmi for doing the incredibly frustrating and tedious and annoying and frustrating and annoying and laborious and frustrating work that I gave up on)
  - Give Griffon mount proper description and level 7 rank up feature

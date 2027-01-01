@@ -16,22 +16,7 @@ public class WarriorReflexesScroll
     // edit
     internal const string item = "warriorreflexsscroll";
     internal const string itemguid = Guids.WarriorReflexesScroll;
-    private const string settingName = "warriorreflexs";
     
-    [DragonConfigure(priority: ConfigurePriority.Last)]
-    public static void Configure()
-    {
-        if (SettingsAction.GetSetting<bool>(settingName))
-        {
-            Main.log.Log($"{item} item enabled, configuring");
-            ConfigureEnabled();
-        }
-        else
-        {
-            Main.log.Log($"{item} disabled, configuring dummy");
-            ConfigureDummy();
-        }
-    }
     public static void ConfigureDummy()
     {
         ItemEquipmentUsableConfigurator.New(item, itemguid).Configure();

@@ -11,14 +11,9 @@ using Kingmaker.UnitLogic.Abilities;
 using Kingmaker.UnitLogic.Abilities.Blueprints;
 using Kingmaker.UnitLogic.Commands.Base;
 using Kingmaker.Visual.Animation.Kingmaker.Actions;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using BlueprintCore.Utils.Types;
+using DragonChanges.NewItems.Potions;
 using Kingmaker.UnitLogic.Mechanics;
-using Kingmaker.UnitLogic.Mechanics.Properties;
 
 namespace DragonChanges.NewSpells
 {
@@ -42,13 +37,13 @@ namespace DragonChanges.NewSpells
             {
                 Main.log.Log($"{ability} spell enabled, configuring");
                 var x = ConfigureEnabled();
-                SuperLongArmScroll.ConfigureEnabled(x);
             }
             else
             {
                 Main.log.Log($"{ability} disabled, configuring dummy");
                 SuperLongArmBuff.ConfigureDummy();
                 SuperLongArmScroll.ConfigureDummy();
+                SuperLongArmPotion.ConfigureDummy();
                 ConfigureDummy();
             }
         }
@@ -96,6 +91,8 @@ namespace DragonChanges.NewSpells
                 .SetAvailableMetamagic(Metamagic.Extend | Metamagic.Heighten | Metamagic.Quicken | Metamagic.CompletelyNormal)
                 .Configure();
             RandomHelpers.AddToThassilonian(x, 4);
+            SuperLongArmPotion.ConfigureEnabled(x);
+            SuperLongArmScroll.ConfigureEnabled(x);
             return x;
         }
     }

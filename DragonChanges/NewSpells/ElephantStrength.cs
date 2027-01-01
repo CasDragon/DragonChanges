@@ -3,6 +3,7 @@ using BlueprintCore.Actions.Builder.ContextEx;
 using BlueprintCore.Blueprints.CustomConfigurators.UnitLogic.Abilities;
 using BlueprintCore.Blueprints.References;
 using BlueprintCore.Utils.Types;
+using DragonChanges.NewItems.Potions;
 using DragonChanges.NewItems.Scrolls;
 using DragonChanges.NewSpells.Buffs;
 using DragonChanges.Utils;
@@ -48,6 +49,7 @@ public class ElephantStrength
             Main.log.Log($"{ability} disabled, configuring dummy");
             ElephantStrengthBuff.ConfigureDummy();
             ElephantStrengthScoll.ConfigureDummy();
+            ElephantStrengthPotion.ConfigureDummy();
             ConfigureDummy();
         }
     }
@@ -94,6 +96,7 @@ public class ElephantStrength
                                    Metamagic.CompletelyNormal)
             .Configure();
         ElephantStrengthScoll.ConfigureEnabled(x, icon);
+        ElephantStrengthPotion.ConfigureEnabled(x, icon);
         RandomHelpers.AddToThassilonian(x, 4);
         return x;
     }

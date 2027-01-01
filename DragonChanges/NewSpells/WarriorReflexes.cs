@@ -3,6 +3,7 @@ using BlueprintCore.Actions.Builder.ContextEx;
 using BlueprintCore.Blueprints.CustomConfigurators.UnitLogic.Abilities;
 using BlueprintCore.Blueprints.References;
 using BlueprintCore.Utils.Types;
+using DragonChanges.NewItems.Potions;
 using DragonChanges.NewItems.Scrolls;
 using DragonChanges.NewSpells.Buffs;
 using DragonChanges.Utils;
@@ -16,6 +17,7 @@ using Kingmaker.UnitLogic.Mechanics;
 using Kingmaker.UnitLogic.Mechanics.Properties;
 using Kingmaker.Visual.Animation.Kingmaker.Actions;
 using UnityEngine;
+using Random = System.Random;
 
 namespace DragonChanges.NewSpells;
 
@@ -46,6 +48,8 @@ public class WarriorReflexes
         {
             Main.log.Log($"{ability} disabled, configuring dummy");
             WarriorReflexesBuff.ConfigureDummy();
+            WarriorReflexesPotion.ConfigureDummy();
+            WarriorReflexesScroll.ConfigureDummy();
             ConfigureDummy();
         }
     }
@@ -93,6 +97,9 @@ public class WarriorReflexes
             .SetActionType(UnitCommand.CommandType.Standard)
             .SetAvailableMetamagic(Metamagic.Quicken | Metamagic.Extend | Metamagic.Heighten | Metamagic.CompletelyNormal)
             .Configure();
+        WarriorReflexesPotion.ConfigureEnabled(x, icon);
+        WarriorReflexesScroll.ConfigureEnabled();
+        RandomHelpers.AddToThassilonian(x, 1);
         return x;
     }
 }

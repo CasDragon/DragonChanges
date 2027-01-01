@@ -3,6 +3,7 @@ using BlueprintCore.Actions.Builder.ContextEx;
 using BlueprintCore.Blueprints.CustomConfigurators.UnitLogic.Abilities;
 using BlueprintCore.Blueprints.References;
 using BlueprintCore.Utils.Types;
+using DragonChanges.NewItems.Potions;
 using DragonChanges.NewItems.Scrolls;
 using DragonChanges.NewSpells.Buffs;
 using DragonChanges.Utils;
@@ -48,6 +49,7 @@ public static class EnergeticBurst
             Main.log.Log($"{ability} disabled, configuring dummy");
             EnergeticBurstBuff.ConfigureDummy();
             EnergeticBurstScroll.ConfigureDummy();
+            EnergeticBurstPotion.ConfigureDummy();
             ConfigureDummy();
         }
     }
@@ -92,6 +94,7 @@ public static class EnergeticBurst
                                    Metamagic.CompletelyNormal)
             .Configure();
         EnergeticBurstScroll.ConfigureEnabled(x, icon);
+        EnergeticBurstPotion.ConfigureEnabled(x, icon);
         return x;
     }
 }
